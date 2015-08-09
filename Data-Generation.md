@@ -17,6 +17,10 @@ For our purpose of experimentation, we synthetically generate the data that are 
     
     5. For printing the table use print_table(). The FIB is written into a file with the name $i.table where i = log<sub>2</sub>(FIB Size).
 
+    6. For compiling, simply compile the generate-data.c with -c option in gcc.
+
+    7. While linking the generate-data.o into an executable file use the options -lgsl -lgslcblas with gcc.
+
 * The prefix length and the prefixes of each length are all uniformly distributed. We are aware of this strong assumption and will soon replace the distribution of prefix lengths using a suitable probability distribution function.
 
 NOTE: Any suggestion or help regarding ideas or code improvement is welcome.
