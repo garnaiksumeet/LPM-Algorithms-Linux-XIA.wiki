@@ -5,19 +5,18 @@ In order to be able to evaluate the algorithms on a scale that is comparable to 
 
 For our purpose of experimentation, we synthetically generate the data that are of the same scale as that in core routers of the current Internet. In order to get started:
 
-* To compile and run the code:
+* To be able to use this data generation module in your program:
 
-    First install GNU Scientific Library (GSL) and GNU Multiple Precision Arithmetic Library (GMP).
-  
-    chmod +x generate.sh
-    ./generate.sh
-  
-    The entrire time for generation of all the tables is about an hour on an Intel-i7 processor with 8 GB of RAM running Ubuntu 14.04.
+    1. First install GNU Scientific Library (GSL).
 
-* In total we create 17 tables i.e each table containing 2<sup>i</sup> entries where i lies in the range of 4 to 20. Thus we have tables ranging from 16 entries to ~1.048 million entries.
+    2. Include the header file generate_fibs.h in your program.
+    
+    3. The module expects seeds of the type uint32_t. We strongly suggest to use the seeds file in [net-eval](https://github.com/AltraMayor/net-eval/blob/master/seeds).
+    
+    4. Every call to table_dist() consumes 3 consecutive seeds from index passed in the `low` parameter. Plan your experiments accordingly.
+    
+    5. For printing the table use print_table(). The FIB is written into a file with the name $i.table where i = log<sub>2</sub>(FIB Size).
 
 * The prefix length and the prefixes of each length are all uniformly distributed. We are aware of this strong assumption and will soon replace the distribution of prefix lengths using a suitable probability distribution function.
 
-* The number of unique nexthops in each table is taken as a function of the size of the table i.e 2<sup>i/2</sup> where the i/2 is integer for table of size 2<sup>i</sup>.
-
-NOTE: Any suggestion or help regarding ideas or code improvement for efficiency and to decrease the time of data generation is welcome.
+NOTE: Any suggestion or help regarding ideas or code improvement is welcome.
